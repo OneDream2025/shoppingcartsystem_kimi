@@ -190,7 +190,8 @@ const handleSubmit = async () => {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
+  await cartStore.fetchCartList()
   if (cartItems.value.length === 0) {
     ElMessage.warning('请先选择要购买的商品')
     router.push('/cart')

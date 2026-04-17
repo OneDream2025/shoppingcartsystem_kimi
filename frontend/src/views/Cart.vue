@@ -30,10 +30,8 @@
           class="cart-item"
         >
           <el-checkbox
-            v-model="item.selected"
-            :true-label="1"
-            :false-label="0"
-            @change="(val) => handleItemSelect(item.id, val)"
+            :model-value="item.selected === 1"
+            @change="(val) => handleItemSelect(item.id, val ? 1 : 0)"
           />
           
           <div class="item-product">
