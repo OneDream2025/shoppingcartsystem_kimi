@@ -221,9 +221,11 @@ public class OrderService {
             dto.setStatusText(status.getDescription());
         }
         
-        PayType payType = PayType.getByCode(order.getPayType());
-        if (payType != null) {
-            dto.setPayTypeText(payType.getDescription());
+        if (order.getPayType() != null) {
+            PayType payType = PayType.getByCode(order.getPayType());
+            if (payType != null) {
+                dto.setPayTypeText(payType.getDescription());
+            }
         }
 
         List<OrderItem> items = orderItemRepository.selectByOrderId(order.getId());
