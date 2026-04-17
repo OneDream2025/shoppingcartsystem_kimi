@@ -6,15 +6,14 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.Map;
 
 @Data
-@EqualsAndHashCode(callSuper = true)
 @TableName(value = "order_item", autoResultMap = true)
-public class OrderItem extends BaseEntity {
+public class OrderItem {
 
     @TableId(type = IdType.AUTO)
     private Long id;
@@ -37,4 +36,6 @@ public class OrderItem extends BaseEntity {
 
     @TableField(typeHandler = JacksonTypeHandler.class)
     private Map<String, String> specifications;
+
+    private LocalDateTime createTime;
 }

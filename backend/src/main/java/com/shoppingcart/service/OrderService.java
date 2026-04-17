@@ -97,6 +97,7 @@ public class OrderService {
             orderItem.setQuantity(cart.getQuantity());
             orderItem.setTotalAmount(product.getPrice().multiply(new BigDecimal(cart.getQuantity())));
             orderItem.setSpecifications(cart.getSpecifications());
+            orderItem.setCreateTime(LocalDateTime.now());
             orderItemRepository.insert(orderItem);
 
             int result = productRepository.deductStock(cart.getProductId(), cart.getQuantity());
@@ -112,6 +113,7 @@ public class OrderService {
             stockLog.setAfterStock(product.getStock() - cart.getQuantity());
             stockLog.setOrderNo(orderNo);
             stockLog.setRemark("下单扣减库存");
+            stockLog.setCreateTime(LocalDateTime.now());
             stockLogRepository.insert(stockLog);
         }
 
@@ -175,6 +177,7 @@ public class OrderService {
                 stockLog.setAfterStock(product.getStock() + item.getQuantity());
                 stockLog.setOrderNo(order.getOrderNo());
                 stockLog.setRemark("取消订单恢复库存");
+                stockLog.setCreateTime(LocalDateTime.now());
                 stockLogRepository.insert(stockLog);
             }
         }
@@ -221,9 +224,11 @@ public class OrderService {
             dto.setStatusText(status.getDescription());
         }
         
-        PayType payType = PayType.getByCode(order.getPayType());
-        if (payType != null) {
-            dto.setPayTypeText(payType.getDescription());
+        if (order.getPayType() != null) {
+            PayType payType = PayType.getByCode(order.getPayType());
+            if (payType != null) {
+                dto.setPayTypeText(payType.getDescription());
+            }
         }
 
         List<OrderItem> items = orderItemRepository.selectByOrderId(order.getId());

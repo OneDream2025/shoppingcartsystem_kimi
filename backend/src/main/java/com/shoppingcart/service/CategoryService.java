@@ -71,4 +71,19 @@ public class CategoryService {
         BeanUtils.copyProperties(category, dto);
         return dto;
     }
+
+    public List<Long> getAllCategoryIds(Long categoryId) {
+        List<Long> categoryIds = new ArrayList<>();
+        categoryIds.add(categoryId);
+        collectChildCategoryIds(categoryId, categoryIds);
+        return categoryIds;
+    }
+
+    private void collectChildCategoryIds(Long parentId, List<Long> categoryIds) {
+        List<Category> children = categoryRepository.selectByParentId(parentId);
+        for (Category child : children) {
+            categoryIds.add(child.getId());
+            collectChildCategoryIds(child.getId(), categoryIds);
+        }
+    }
 }

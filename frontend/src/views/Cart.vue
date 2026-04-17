@@ -38,9 +38,10 @@
           
           <div class="item-product">
             <img
-              :src="item.productImage || 'https://via.placeholder.com/100x100?text=No+Image'"
+              :src="item.productImage || 'https://picsum.photos/seed/placeholder/100/100'"
               class="item-image"
               alt="商品图片"
+              @error="handleImageError"
             />
             <div class="item-info">
               <h4 class="item-name">{{ item.productName }}</h4>
@@ -199,6 +200,10 @@ const handleCheckout = () => {
     return
   }
   router.push('/checkout')
+}
+
+const handleImageError = (e) => {
+  e.target.src = 'https://picsum.photos/seed/error/100/100'
 }
 </script>
 

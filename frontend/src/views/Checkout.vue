@@ -40,9 +40,10 @@
           class="product-item"
         >
           <img
-            :src="item.productImage || 'https://via.placeholder.com/80x80?text=No+Image'"
+            :src="item.productImage || 'https://picsum.photos/seed/placeholder/80/80'"
             class="product-image"
             alt="商品图片"
+            @error="handleImageError"
           />
           <div class="product-info">
             <h4>{{ item.productName }}</h4>
@@ -161,6 +162,10 @@ const fetchAddresses = async () => {
 const formatSpecs = (specs) => {
   if (!specs) return ''
   return Object.entries(specs).map(([key, value]) => `${key}: ${value}`).join('; ')
+}
+
+const handleImageError = (e) => {
+  e.target.src = 'https://picsum.photos/seed/error/80/80'
 }
 
 const handleSubmit = async () => {

@@ -21,6 +21,9 @@ public class ProductService {
     @Autowired
     private ProductRepository productRepository;
 
+    @Autowired
+    private CategoryService categoryService;
+
     public PageDTO<ProductDTO> getProductPage(ProductQueryDTO queryDTO) {
         Page<Product> page = new Page<>(queryDTO.getCurrent(), queryDTO.getSize());
         LambdaQueryWrapper<Product> wrapper = new LambdaQueryWrapper<>();
@@ -32,7 +35,8 @@ public class ProductService {
         }
         
         if (queryDTO.getCategoryId() != null) {
-            wrapper.eq(Product::getCategoryId, queryDTO.getCategoryId());
+            List<Long> categoryIds = categoryService.getAllCategoryIds(queryDTO.getCategoryId());
+            wrapper.in(Product::getCategoryId, categoryIds);
         }
         
         wrapper.orderByDesc(Product::getSales);
