@@ -5,13 +5,16 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.shoppingcart.dto.PageDTO;
 import com.shoppingcart.dto.ProductDTO;
 import com.shoppingcart.dto.ProductQueryDTO;
+import com.shoppingcart.entity.Category;
 import com.shoppingcart.entity.Product;
+import com.shoppingcart.repository.CategoryRepository;
 import com.shoppingcart.repository.ProductRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -20,6 +23,24 @@ public class ProductService {
 
     @Autowired
     private ProductRepository productRepository;
+
+    @Autowired
+    private CategoryRepository categoryRepository;
+
+    private List<Long> getAllCategoryIds(Long categoryId) {
+        List<Long> ids = new ArrayList<>();
+        ids.add(categoryId);
+        collectChildCategoryIds(categoryId, ids);
+        return ids;
+    }
+
+    private void collectChildCategoryIds(Long parentId, List<Long> ids) {
+        List<Category> children = categoryRepository.selectByParentId(parentId);
+        for (Category child : children) {
+            ids.add(child.getId());
+            collectChildCategoryIds(child.getId(), ids);
+        }
+    }
 
     public PageDTO<ProductDTO> getProductPage(ProductQueryDTO queryDTO) {
         Page<Product> page = new Page<>(queryDTO.getCurrent(), queryDTO.getSize());
@@ -32,7 +53,8 @@ public class ProductService {
         }
         
         if (queryDTO.getCategoryId() != null) {
-            wrapper.eq(Product::getCategoryId, queryDTO.getCategoryId());
+            List<Long> categoryIds = getAllCategoryIds(queryDTO.getCategoryId());
+            wrapper.in(Product::getCategoryId, categoryIds);
         }
         
         wrapper.orderByDesc(Product::getSales);
