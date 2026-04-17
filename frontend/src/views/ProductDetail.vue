@@ -9,9 +9,10 @@
       <el-col :span="12">
         <div class="product-gallery">
           <img
-            :src="product.mainImage || 'https://via.placeholder.com/500x500?text=No+Image'"
+            :src="product.mainImage || 'https://picsum.photos/seed/placeholder/500/500'"
             class="main-image"
             alt="商品主图"
+            @error="handleImageError"
           />
           <div class="image-list" v-if="product.images && product.images.length > 0">
             <img
@@ -20,6 +21,7 @@
               :src="img"
               class="thumbnail"
               alt="商品图片"
+              @error="handleImageError"
             />
           </div>
         </div>
@@ -165,6 +167,10 @@ const buyNow = async () => {
   } catch (error) {
     console.error('购买失败:', error)
   }
+}
+
+const handleImageError = (e) => {
+  e.target.src = 'https://picsum.photos/seed/error/300/300'
 }
 
 onMounted(() => {

@@ -52,9 +52,10 @@
         >
           <el-card class="product-card" @click="goToDetail(product.id)">
             <img
-              :src="product.mainImage || 'https://via.placeholder.com/300x300?text=No+Image'"
+              :src="product.mainImage || 'https://picsum.photos/seed/placeholder/300/300'"
               class="product-image"
               alt="商品图片"
+              @error="handleImageError"
             />
             <div class="product-info">
               <h4 class="product-name">{{ product.name }}</h4>
@@ -150,6 +151,10 @@ const handleCurrentChange = (page) => {
 
 const goToDetail = (id) => {
   router.push(`/product/${id}`)
+}
+
+const handleImageError = (e) => {
+  e.target.src = 'https://picsum.photos/seed/error/300/300'
 }
 
 onMounted(() => {
