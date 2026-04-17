@@ -5,13 +5,16 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.shoppingcart.dto.PageDTO;
 import com.shoppingcart.dto.ProductDTO;
 import com.shoppingcart.dto.ProductQueryDTO;
+import com.shoppingcart.entity.Category;
 import com.shoppingcart.entity.Product;
+import com.shoppingcart.repository.CategoryRepository;
 import com.shoppingcart.repository.ProductRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -20,6 +23,9 @@ public class ProductService {
 
     @Autowired
     private ProductRepository productRepository;
+
+    @Autowired
+    private CategoryRepository categoryRepository;
 
     public PageDTO<ProductDTO> getProductPage(ProductQueryDTO queryDTO) {
         Page<Product> page = new Page<>(queryDTO.getCurrent(), queryDTO.getSize());
@@ -32,7 +38,8 @@ public class ProductService {
         }
         
         if (queryDTO.getCategoryId() != null) {
-            wrapper.eq(Product::getCategoryId, queryDTO.getCategoryId());
+            List<Long> categoryIds = getAllSubCategoryIds(queryDTO.getCategoryId());
+            wrapper.in(Product::getCategoryId, categoryIds);
         }
         
         wrapper.orderByDesc(Product::getSales);
@@ -47,6 +54,18 @@ public class ProductService {
         result.setRecords(productPage.getRecords().stream()
                 .map(this::convertToDTO)
                 .collect(Collectors.toList()));
+        
+        return result;
+    }
+
+    private List<Long> getAllSubCategoryIds(Long categoryId) {
+        List<Long> result = new ArrayList<>();
+        result.add(categoryId);
+        
+        List<Long> subIds = categoryRepository.selectSubCategoryIds(categoryId);
+        for (Long subId : subIds) {
+            result.addAll(getAllSubCategoryIds(subId));
+        }
         
         return result;
     }

@@ -159,6 +159,7 @@ CREATE TABLE `order_item` (
     `total_amount` DECIMAL(12, 2) NOT NULL COMMENT '商品总金额',
     `specifications` JSON COMMENT '规格信息',
     `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
     KEY `idx_order_id` (`order_id`),
     KEY `idx_order_no` (`order_no`),
@@ -178,6 +179,7 @@ CREATE TABLE `stock_log` (
     `order_no` VARCHAR(32) DEFAULT NULL COMMENT '关联订单号',
     `remark` VARCHAR(255) DEFAULT NULL COMMENT '备注',
     `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
     KEY `idx_product_id` (`product_id`),
     KEY `idx_order_no` (`order_no`),
@@ -205,18 +207,18 @@ INSERT INTO `category` (`id`, `name`, `parent_id`, `level`, `sort_order`, `icon`
 
 -- 插入商品数据
 INSERT INTO `product` (`id`, `name`, `description`, `main_image`, `images`, `category_id`, `price`, `original_price`, `stock`, `sales`, `specifications`, `status`) VALUES
-(1, 'iPhone 15 Pro Max', '苹果最新旗舰手机，钛金属设计，A17 Pro芯片', 'https://example.com/iphone15.jpg', '["https://example.com/iphone15-1.jpg", "https://example.com/iphone15-2.jpg"]', 2, 9999.00, 10999.00, 100, 50, '[{"name": "颜色", "options": ["原色钛金属", "蓝色钛金属", "白色钛金属", "黑色钛金属"]}, {"name": "存储容量", "options": ["256GB", "512GB", "1TB"]}]', 1),
-(2, 'MacBook Pro 14英寸', 'M3 Pro芯片，专业级性能', 'https://example.com/macbook.jpg', '["https://example.com/macbook-1.jpg"]', 3, 14999.00, 16999.00, 50, 20, '[{"name": "芯片", "options": ["M3 Pro", "M3 Max"]}, {"name": "内存", "options": ["18GB", "36GB"]}]', 1),
-(3, '索尼A7M4相机', '全画幅微单相机，3300万像素', 'https://example.com/sony.jpg', '["https://example.com/sony-1.jpg"]', 4, 16999.00, 18999.00, 30, 15, '[{"name": "套装", "options": ["单机身", "28-70mm套机", "24-70mm套机"]}]', 1),
-(4, '纯棉T恤', '100%纯棉，舒适透气', 'https://example.com/tshirt.jpg', '["https://example.com/tshirt-1.jpg"]', 6, 99.00, 199.00, 500, 200, '[{"name": "颜色", "options": ["白色", "黑色", "灰色", "蓝色"]}, {"name": "尺码", "options": ["S", "M", "L", "XL", "XXL"]}]', 1),
-(5, '连衣裙', '夏季新款，碎花设计', 'https://example.com/dress.jpg', '["https://example.com/dress-1.jpg"]', 7, 299.00, 599.00, 200, 80, '[{"name": "颜色", "options": ["粉色", "蓝色", "白色"]}, {"name": "尺码", "options": ["S", "M", "L", "XL"]}]', 1),
-(6, '儿童运动鞋', '透气网面，防滑鞋底', 'https://example.com/shoes.jpg', '["https://example.com/shoes-1.jpg"]', 8, 159.00, 299.00, 300, 150, '[{"name": "颜色", "options": ["红色", "蓝色", "黑色"]}, {"name": "尺码", "options": ["26", "27", "28", "29", "30", "31", "32"]}]', 1),
-(7, '北欧风沙发', '简约设计，舒适坐感', 'https://example.com/sofa.jpg', '["https://example.com/sofa-1.jpg"]', 10, 2999.00, 4999.00, 20, 10, '[{"name": "颜色", "options": ["灰色", "米色", "蓝色"]}, {"name": "人数", "options": ["双人", "三人", "L型"]}]', 1),
-(8, '纯棉四件套', '100%纯棉，亲肤舒适', 'https://example.com/bedding.jpg', '["https://example.com/bedding-1.jpg"]', 11, 399.00, 799.00, 100, 60, '[{"name": "颜色", "options": ["粉色", "蓝色", "灰色"]}, {"name": "尺寸", "options": ["1.5m床", "1.8m床", "2.0m床"]}]', 1),
-(9, '不粘锅套装', '三层涂层，健康无油烟', 'https://example.com/pan.jpg', '["https://example.com/pan-1.jpg"]', 12, 299.00, 599.00, 150, 90, '[{"name": "套装", "options": ["三件套", "五件套", "七件套"]}]', 1),
-(10, '无线蓝牙耳机', '降噪功能，长续航', 'https://example.com/earphone.jpg', '["https://example.com/earphone-1.jpg"]', 2, 199.00, 399.00, 400, 250, '[{"name": "颜色", "options": ["白色", "黑色", "粉色"]}]', 1),
-(11, '机械键盘', 'RGB背光，青轴手感', 'https://example.com/keyboard.jpg', '["https://example.com/keyboard-1.jpg"]', 3, 399.00, 699.00, 80, 45, '[{"name": "轴体", "options": ["青轴", "红轴", "茶轴", "黑轴"]}, {"name": "颜色", "options": ["白色", "黑色"]}]', 1),
-(12, '运动手表', '心率监测，GPS定位', 'https://example.com/watch.jpg', '["https://example.com/watch-1.jpg"]', 2, 1299.00, 1999.00, 60, 35, '[{"name": "颜色", "options": ["黑色", "银色", "金色"]}]', 1);
+(1, 'iPhone 15 Pro Max', '苹果最新旗舰手机，钛金属设计，A17 Pro芯片', 'https://picsum.photos/seed/iphone15/400/400', '["https://picsum.photos/seed/iphone15a/400/400", "https://picsum.photos/seed/iphone15b/400/400"]', 2, 9999.00, 10999.00, 100, 50, '[{"name": "颜色", "options": ["原色钛金属", "蓝色钛金属", "白色钛金属", "黑色钛金属"]}, {"name": "存储容量", "options": ["256GB", "512GB", "1TB"]}]', 1),
+(2, 'MacBook Pro 14英寸', 'M3 Pro芯片，专业级性能', 'https://picsum.photos/seed/macbook/400/400', '["https://picsum.photos/seed/macbooka/400/400"]', 3, 14999.00, 16999.00, 50, 20, '[{"name": "芯片", "options": ["M3 Pro", "M3 Max"]}, {"name": "内存", "options": ["18GB", "36GB"]}]', 1),
+(3, '索尼A7M4相机', '全画幅微单相机，3300万像素', 'https://picsum.photos/seed/sonya7m4/400/400', '["https://picsum.photos/seed/sonya7m4a/400/400"]', 4, 16999.00, 18999.00, 30, 15, '[{"name": "套装", "options": ["单机身", "28-70mm套机", "24-70mm套机"]}]', 1),
+(4, '纯棉T恤', '100%纯棉，舒适透气', 'https://picsum.photos/seed/tshirt/400/400', '["https://picsum.photos/seed/tshirta/400/400"]', 6, 99.00, 199.00, 500, 200, '[{"name": "颜色", "options": ["白色", "黑色", "灰色", "蓝色"]}, {"name": "尺码", "options": ["S", "M", "L", "XL", "XXL"]}]', 1),
+(5, '连衣裙', '夏季新款，碎花设计', 'https://picsum.photos/seed/dress/400/400', '["https://picsum.photos/seed/dressa/400/400"]', 7, 299.00, 599.00, 200, 80, '[{"name": "颜色", "options": ["粉色", "蓝色", "白色"]}, {"name": "尺码", "options": ["S", "M", "L", "XL"]}]', 1),
+(6, '儿童运动鞋', '透气网面，防滑鞋底', 'https://picsum.photos/seed/shoes/400/400', '["https://picsum.photos/seed/shoesa/400/400"]', 8, 159.00, 299.00, 300, 150, '[{"name": "颜色", "options": ["红色", "蓝色", "黑色"]}, {"name": "尺码", "options": ["26", "27", "28", "29", "30", "31", "32"]}]', 1),
+(7, '北欧风沙发', '简约设计，舒适坐感', 'https://picsum.photos/seed/sofa/400/400', '["https://picsum.photos/seed/sofaa/400/400"]', 10, 2999.00, 4999.00, 20, 10, '[{"name": "颜色", "options": ["灰色", "米色", "蓝色"]}, {"name": "人数", "options": ["双人", "三人", "L型"]}]', 1),
+(8, '纯棉四件套', '100%纯棉，亲肤舒适', 'https://picsum.photos/seed/bedding/400/400', '["https://picsum.photos/seed/beddinga/400/400"]', 11, 399.00, 799.00, 100, 60, '[{"name": "颜色", "options": ["粉色", "蓝色", "灰色"]}, {"name": "尺寸", "options": ["1.5m床", "1.8m床", "2.0m床"]}]', 1),
+(9, '不粘锅套装', '三层涂层，健康无油烟', 'https://picsum.photos/seed/pan/400/400', '["https://picsum.photos/seed/pana/400/400"]', 12, 299.00, 599.00, 150, 90, '[{"name": "套装", "options": ["三件套", "五件套", "七件套"]}]', 1),
+(10, '无线蓝牙耳机', '降噪功能，长续航', 'https://picsum.photos/seed/earphone/400/400', '["https://picsum.photos/seed/earphonea/400/400"]', 2, 199.00, 399.00, 400, 250, '[{"name": "颜色", "options": ["白色", "黑色", "粉色"]}]', 1),
+(11, '机械键盘', 'RGB背光，青轴手感', 'https://picsum.photos/seed/keyboard/400/400', '["https://picsum.photos/seed/keyboards/400/400"]', 3, 399.00, 699.00, 80, 45, '[{"name": "轴体", "options": ["青轴", "红轴", "茶轴", "黑轴"]}, {"name": "颜色", "options": ["白色", "黑色"]}]', 1),
+(12, '运动手表', '心率监测，GPS定位', 'https://picsum.photos/seed/watch/400/400', '["https://picsum.photos/seed/watcha/400/400"]', 2, 1299.00, 1999.00, 60, 35, '[{"name": "颜色", "options": ["黑色", "银色", "金色"]}]', 1);
 
 -- 插入测试用户
 INSERT INTO `user` (`id`, `username`, `password`, `nickname`, `avatar`, `phone`, `email`, `status`) VALUES
